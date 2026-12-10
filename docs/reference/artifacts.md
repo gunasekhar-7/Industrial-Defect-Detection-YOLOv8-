@@ -169,7 +169,7 @@ is why the two datasets are mutually exclusive.
 | File | Size (this machine) | Role |
 |---|---|---|
 | `industrial_yolov8n.onnx` | 12.65 MB | The served graph (`MODEL_PATH`) |
-| `industrial_yolov8n.pt` | ~6.5 MB | Ultralytics checkpoint; used for evaluation/export and the PyTorch fallback |
+| `industrial_yolov8n.pt` | 6.50 MB | Ultralytics checkpoint; used for evaluation/export and the PyTorch fallback |
 | `industrial_yolov8n.int8.onnx` | 3.36 MB | Dynamically quantized graph, kept as evidence; **not** served |
 
 The ONNX input shape is `[1, 3, 320, 320]`. A graph exported at a different

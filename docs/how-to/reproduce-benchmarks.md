@@ -84,10 +84,10 @@ runs both models back-to-back over up to 24 validation frames and writes
 "int8_speedup_median": 0.07
 ```
 
-Interpretation: `0.07` means INT8 took ~14× longer; agreement `12/24` means it
-changed the predicted classes on half the frames. Both models must be measured
-in the **same process** — absolute latency drifts between sessions, only the
-ratio is meaningful.
+Interpretation: `int8_speedup_median: 0.07` means INT8 was ~15× slower (291.60 ms
+vs 19.46 ms); agreement `12/24` means it changed the predicted classes on half
+the frames. Both models must be measured in the **same process** — absolute
+latency drifts between sessions, only the ratio is meaningful.
 
 Flags: `--out` (output graph), `--per-channel` (slower to prepare, often more
 accurate), `--report`.

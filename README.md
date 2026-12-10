@@ -361,7 +361,7 @@ Input guardrails (values from [`src/api/config.py`](src/api/config.py)):
 ```bash
 ruff check src tests                 # lint
 mypy src                             # types (whole package)
-pytest tests/ -q                     # 122 tests, 100% statement coverage
+pytest tests/ -q                     # 122 tests, 100% coverage (1,272 statements)
 ```
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs three jobs on
@@ -376,8 +376,9 @@ src/api/       FastAPI app, settings, security boundaries
 src/models/    train / evaluate / export / benchmark / quantize (ONNX Runtime engine)
 scripts/       load-test harness, GT-vs-prediction gallery renderer
 src/data/      synthetic generator, validator, NEU-DET acquisition + conversion
-src/vision/    shared detection annotation (one drawing implementation)
+src/vision/    shared detection annotation & header-first image validation/decoding
 src/ui/        Streamlit dashboard
+models/        shipped ONNX + PyTorch weights and INT8 evidence artifact
 configs/       dataset.yaml (NEU-DET), dataset_synthetic.yaml (CI)
 reports/       committed eval + benchmark evidence
 ```

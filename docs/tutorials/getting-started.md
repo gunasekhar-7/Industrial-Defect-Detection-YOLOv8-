@@ -32,7 +32,8 @@ pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 `requirements.txt` is the runtime dependency set (API + dashboard, no
-PyTorch). `requirements-dev.txt` adds pytest, coverage, ruff and mypy.
+PyTorch). `requirements-dev.txt` adds pytest, coverage, ruff, mypy and onnx
+(needed for export verification tests).
 
 Check the install:
 
@@ -87,7 +88,7 @@ pytest tests/ -q
 Expected tail:
 
 ```
-122 passed in ~40s
+122 passed in ~20s
 Required test coverage of 100% reached. Total coverage: 100.00%
 ```
 

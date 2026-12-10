@@ -37,16 +37,20 @@ deployed without Streamlit.
 | Vision I/O | `src/vision/image_io.py` | Header-first upload decoding for the dashboard | config-free |
 | Rendering | `src/vision/annotate.py` | The single box/label drawing implementation | — |
 | Inference | `src/models/benchmark.py` | `ONNXDefectDetector`: preprocess → run → NMS | onnxruntime, cv2 |
-| Lifecycle tools | `src/models/{train,evaluate,export,quantize}.py` | Producing and measuring models | ultralytics/onnx (function-local imports) |
+| Lifecycle tools | `src/models/{train,evaluate,export,quantize}.py` | Producing and measuring models | `ultralytics`/`torch`/`ortq` (function-local); `onnx` (dev/train) |
 | Dataset | `src/data/{neu_det,generator,validator}.py` | Acquire, synthesize, validate | Pillow, cv2 |
 
 Two dependency rules are enforced by review rather than tooling, and are worth
 preserving:
 
-1. **Heavy ML imports are function-local.** `train.py`, `evaluate.py`,
-   `export.py` import `ultralytics`/`torch` inside the function, so the API
-   image can import `src.models` without the training stack and each CLI's
-   `--help` works in a runtime-only environment.
+1. **Heavy ML imports are function-local.** `train.py`, `evaluate.py`, and
+   `export.py` validate file paths first and import `ultralytics`/`torch`
+   inside the function (`quantize.py` does the same for
+   `onnxruntime.quantization`), so the API image can import `src.models`
+   without the training stack and each CLI's `--help` works in a runtime-only
+   environment. `export.py` imports `onnx` at module level, so `onnx` is pinned
+   in `requirements-dev.txt` and `requirements-train.txt` while staying out of
+   the runtime image.
 2. **Rendering is not duplicated.** `grep cv2.rectangle src/` yields the
    annotator and the synthetic generator (which stamps defects). The API, the
    dashboard and the gallery all call `draw_detections()`, so palette and label

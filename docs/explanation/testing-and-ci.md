@@ -7,7 +7,7 @@ does and does not prove.
 
 ## The shape of the suite
 
-122 tests, 100% statement coverage of `src/`, no network access in CI.
+122 tests, 100% statement coverage of `src/` (1,272 statements), no network access in CI.
 
 | Area | File | What it pins |
 |---|---|---|
@@ -18,7 +18,7 @@ does and does not prove.
 | Dataset pipeline | `tests/test_data_pipeline.py` | Generator output, validator rules, split integrity |
 | NEU-DET acquisition | `tests/test_neu_det.py`, `tests/test_neu_det_download.py` | Conversion, stratification, zip handling, failure messages |
 | Model workflows | `tests/test_model_workflows.py`, `tests/test_evaluate.py` | Train/evaluate/export/quantize with fake Ultralytics and ORT modules |
-| CLIs | `tests/test_cli_entrypoints.py` | Every `python -m …` guard and flag wiring, run via `runpy` as `__main__` |
+| CLIs | `tests/test_cli_entrypoints.py`, `tests/test_train_cli.py` | Every `python -m …` guard and flag wiring, run via `runpy` as `__main__` and direct `main()` invocation |
 | Dashboard | `tests/test_dashboard.py`, `tests/test_dashboard_flow.py` | The Streamlit script executes end-to-end through `AppTest` |
 
 Three deliberate choices:
@@ -60,7 +60,9 @@ a statement, so 100% statements can coexist with an untaken branch.
 
 [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) — three jobs on
 every branch push, every PR to `main`/`master`, and on demand. A newer push
-cancels the run in flight.
+cancels the run in flight. `requirements-dev.txt` pins `onnx==1.23.2` alongside
+the test/lint tools so export CLI tests run without the training stack, and
+`pyproject.toml` filters third-party `DeprecationWarning` noise.
 
 | Job | Steps | Fails when |
 |---|---|---|
